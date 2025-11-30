@@ -1,0 +1,54 @@
+{
+  "name": "friday",
+  "version": "1.0.0",
+  "description": "Asistente FRIDAY con voz y OpenAI",
+  "main": "main.js",
+  "author": "Pedro Bufager",
+  "license": "MIT",
+
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+
+  "dependencies": {
+    "electron": "^28.2.3",
+    "dotenv": "^16.4.0",
+    "openai": "^4.0.0"
+  },
+
+  "devDependencies": {
+    "electron-builder": "^24.13.3"
+  },
+
+  "build": {
+    "appId": "com.pepi.friday",
+    "productName": "FRIDAY",
+    "copyright": "Pepi",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "icon.ico"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "pepidev",
+        "repo": "FRIDAY"
+      }
+    ]
+  }
+}
